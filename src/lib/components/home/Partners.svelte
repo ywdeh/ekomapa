@@ -16,7 +16,7 @@
 			{/each}
 		</ul>
 		<div class="grid place-items-center">
-			<Button href="/feedback" variant="plain">Стать партнёром</Button>
+			<Button href="/feedback" variant="plain" class="text-center max-sm:whitespace-normal">Стать партнёром</Button>
 		</div>
 	</div>
 </section>

@@ -206,10 +206,10 @@ export const cityCoords: Record<string, [number, number]> = {
 	zitiste: [45.485, 20.551]
 };
 
-export const cityCounts: Record<string, [number, number]> = {
+export const cityCounts: Record<string, [objects: number, routes: number, events?: number]> = {
 	aleksandrovac: [2, 0],
 	'backa-topola': [15, 0],
-	beograd: [169, 176],
+	beograd: [169, 176, 2],
 	cacak: [1, 0],
 	cuprija: [1, 0],
 	futog: [7, 2],
@@ -223,14 +223,14 @@ export const cityCounts: Record<string, [number, number]> = {
 	'mali-zvornik': [2, 0],
 	mladenovac: [1, 0],
 	nis: [6, 16],
-	'novi-sad': [111, 155],
+	'novi-sad': [111, 155, 1],
 	obrenovac: [2, 0],
 	pancevo: [5, 1],
 	smederevo: [2, 0],
 	sombor: [28, 0],
 	'sremski-karlovci': [5, 0],
 	'stara-pazova': [3, 1],
-	subotica: [16, 95],
+	subotica: [16, 95, 1],
 	temerin: [1, 0],
 	trstenik: [1, 0],
 	'velika-plana': [1, 0],

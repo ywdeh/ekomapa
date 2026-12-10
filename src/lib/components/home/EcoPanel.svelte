@@ -57,19 +57,23 @@
 	{/snippet}
 
 	{#snippet content()}
-		<div class="hidden lg:landscape:block">
-			<div class="absolute top-6 right-8 bottom-32 w-[34%]">
+		<div class="@container relative flex h-full flex-col justify-end p-4 md:p-6">
+			<div
+				class="absolute top-6 right-8 bottom-6 hidden w-[34%] lg:landscape:@min-[48rem]:block @min-[60rem]:bottom-32"
+			>
 				<CityDots class="justify-end" picked={city?.slug} onpick={pick} />
 			</div>
-			<Figures items={figures} class="absolute right-8 bottom-6 text-right [&_a]:ml-auto" />
-		</div>
 
-		<div class="absolute inset-x-4 bottom-4 md:right-auto md:bottom-6 md:left-6">
-			<h1 class="h-display max-w-[11ch]">Сделаем Сербию чище</h1>
-			<Figures items={figures} class="mt-6 pb-5 md:pb-6 lg:landscape:hidden" />
-			<div class="grid gap-2 sm:flex sm:flex-wrap lg:landscape:mt-8">
-				<Button href="/map" variant="accent" size="sm"><Trash2 size={17} />Отметить мусор</Button>
-				<Button href="/map" variant="light" size="sm"><BagSparkles size={18} />Сообщить об уборке</Button>
+			<div class="grid gap-y-5 md:gap-y-6 @min-[60rem]:grid-cols-[1fr_auto] @min-[60rem]:gap-x-10">
+				<h1 class="h-display max-w-[11ch]">Сделаем Сербию чище</h1>
+				<Figures
+					items={figures}
+					class="@min-[60rem]:col-start-2 @min-[60rem]:row-span-2 @min-[60rem]:row-start-1 @min-[60rem]:self-end @min-[60rem]:text-right @min-[60rem]:[&_a]:ml-auto"
+				/>
+				<div class="grid gap-2 sm:flex sm:flex-wrap">
+					<Button href="/map" variant="accent" size="sm"><Trash2 size={17} />Отметить мусор</Button>
+					<Button href="/map" variant="light" size="sm"><BagSparkles size={18} />Сообщить об уборке</Button>
+				</div>
 			</div>
 		</div>
 	{/snippet}
