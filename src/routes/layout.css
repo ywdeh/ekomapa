@@ -322,8 +322,11 @@
 	}
 }
 
-.dragging {
+.dragging:active {
 	cursor: grabbing;
+}
+
+.dragging {
 	scroll-snap-type: none;
 	scroll-behavior: auto;
 }
