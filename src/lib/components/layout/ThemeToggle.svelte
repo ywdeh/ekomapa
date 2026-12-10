@@ -8,11 +8,6 @@
 
 	onMount(() => {
 		dark = document.documentElement.dataset.theme === 'dark';
-
-		const system = matchMedia('(prefers-color-scheme: dark)');
-		const follow = () => apply(system.matches);
-		system.addEventListener('change', follow);
-		return () => system.removeEventListener('change', follow);
 	});
 
 	function apply(next: boolean) {
