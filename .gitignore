@@ -1,0 +1,39 @@
+node_modules
+
+# Output
+.output
+.vercel
+.netlify
+.wrangler
+.cloudflare
+/.svelte-kit
+/build
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# AI tools
+.claude
+.cursor
+.windsurf
+.codex
+.gemini
+.continue
+.aider*
+.copilot
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+
+# universal .gitignore

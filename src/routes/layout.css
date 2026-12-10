@@ -1,0 +1,420 @@
+@import 'tailwindcss';
+
+@font-face {
+	font-family: 'Geologica';
+	font-weight: 100 900;
+	font-display: swap;
+	src: url('../lib/assets/fonts/geologica-cyrillic.woff2') format('woff2');
+	unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+	font-family: 'Geologica';
+	font-weight: 100 900;
+	font-display: swap;
+	src: url('../lib/assets/fonts/geologica-latin.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+		U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: 'Geologica';
+	font-weight: 100 900;
+	font-display: swap;
+	src: url('../lib/assets/fonts/geologica-latin-ext.woff2') format('woff2');
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF,
+		U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@theme {
+	--font-sans: 'Geologica', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+	--font-weight-normal: 300;
+	--font-weight-medium: 400;
+	--font-weight-semibold: 450;
+	--font-weight-bold: 500;
+
+	--text-small: 0.8125rem;
+	--text-small--line-height: 1.375;
+	--text-body: 0.9375rem;
+	--text-body--line-height: 1.375;
+	--text-item: 1.25rem;
+	--text-item--line-height: 1.375;
+	--text-title: 1.5rem;
+	--text-title--line-height: 1.25;
+	--text-title-lg: 2rem;
+	--text-title-lg--line-height: 1.25;
+
+	--color-white: #ffffff;
+	--color-black: #1b1d20;
+	--color-shade: #0d1a12;
+
+	--color-paper: var(--color-white);
+	--color-surface: #f3f4f5;
+	--color-raised: var(--color-white);
+	--color-line: #e4e6e8;
+	--color-ink: var(--color-black);
+	--color-muted: #5c6167;
+
+	--color-action: var(--color-ink);
+	--color-action-hover: #35393e;
+	--color-on-action: var(--color-white);
+
+	--color-green: #3f684b;
+	--color-green-dark: #31533b;
+	--color-green-fill: #3f684b;
+	--color-green-fill-hover: #31533b;
+	--color-blue: #3a6db8;
+	--color-blue-dark: #2f5a9a;
+
+	--radius-lg: 0.5rem;
+	--radius-xl: 0.75rem;
+
+	--spacing-section: clamp(3rem, 7svh, 4.5rem);
+
+	--shadow-float: 0 2px 8px -2px rgb(22 25 29 / 0.08), 0 28px 56px -20px rgb(22 25 29 / 0.26);
+
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--default-transition-duration: 200ms;
+	--default-transition-timing-function: var(--ease-out);
+}
+
+:root {
+	--gutter: 1.25rem;
+	--stem: 0.064em;
+	--grain: 0.075;
+
+	@media (width >= 48rem) {
+		--gutter: 3vw;
+	}
+
+	@media (width >= 64rem) {
+		--gutter: 0.75rem;
+	}
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--grain: 0.04;
+
+	--color-paper: #0a0b0c;
+	--color-surface: #151719;
+	--color-raised: #262a2e;
+	--color-line: #262a2e;
+	--color-ink: #f2f3f4;
+	--color-muted: #9ba1a8;
+
+	--color-green: #7fb08d;
+	--color-green-dark: #9ac4a6;
+	--color-green-fill: #477554;
+	--color-green-fill-hover: #538861;
+	--color-blue: #92bbf5;
+	--color-blue-dark: #abcbf8;
+
+	--color-action: var(--color-green-fill);
+	--color-action-hover: var(--color-green-fill-hover);
+	--color-on-action: var(--color-white);
+
+	--shadow-float: 0 2px 8px -2px rgb(0 0 0 / 0.4), 0 28px 56px -20px rgb(0 0 0 / 0.7);
+}
+
+@layer base {
+	html {
+		color-scheme: light;
+		-webkit-tap-highlight-color: transparent;
+		-webkit-text-size-adjust: 100%;
+		scroll-padding-top: 7rem;
+		scroll-behavior: smooth;
+		overscroll-behavior-y: none;
+		scrollbar-gutter: stable;
+		accent-color: var(--color-green);
+	}
+
+	body {
+		@apply bg-paper font-sans text-body font-normal text-ink antialiased;
+		text-rendering: optimizeLegibility;
+	}
+
+	h1,
+	h2,
+	h3 {
+		text-wrap: balance;
+	}
+
+	p {
+		text-wrap: pretty;
+	}
+
+	.font-normal {
+		--stem: 0.075em;
+	}
+
+	.font-medium {
+		--stem: 0.085em;
+	}
+
+	.font-semibold,
+	.font-bold {
+		--stem: 0.096em;
+	}
+
+	svg.lucide :is(path, circle, rect, line, polyline, polygon, ellipse) {
+		vector-effect: non-scaling-stroke;
+		stroke-width: max(1.4px, var(--stem));
+	}
+
+	::-webkit-scrollbar {
+		width: 12px;
+		height: 12px;
+	}
+
+	::-webkit-scrollbar-track,
+	::-webkit-scrollbar-corner {
+		background: transparent;
+	}
+
+	::-webkit-scrollbar-thumb {
+		min-height: 48px;
+		border: 3px solid transparent;
+		border-radius: 6px;
+		background-color: color-mix(in oklab, var(--color-ink) 22%, transparent);
+		background-clip: content-box;
+	}
+
+	::-webkit-scrollbar-thumb:hover {
+		background-color: color-mix(in oklab, var(--color-ink) 38%, transparent);
+	}
+
+	::-webkit-scrollbar-thumb:active {
+		background-color: var(--color-green);
+	}
+
+	@supports not selector(::-webkit-scrollbar) {
+		* {
+			scrollbar-width: thin;
+			scrollbar-color: color-mix(in oklab, var(--color-ink) 22%, transparent) transparent;
+		}
+	}
+
+	::selection {
+		background: var(--color-green);
+		color: var(--color-surface);
+	}
+
+	a,
+	button,
+	label,
+	img {
+		-webkit-user-select: none;
+		user-select: none;
+		-webkit-touch-callout: none;
+	}
+
+	img {
+		-webkit-user-drag: none;
+	}
+
+	button,
+	label:has(> input) {
+		cursor: pointer;
+	}
+
+	input {
+		caret-color: var(--color-green);
+	}
+
+	input::placeholder {
+		color: color-mix(in oklab, var(--color-muted) 70%, transparent);
+	}
+
+	:focus-visible,
+	label:has(> input:focus-visible) {
+		outline: 2px solid var(--color-green);
+		outline-offset: 3px;
+	}
+
+	:root:has(.sidebar.open) {
+		@media (width < 64rem) {
+			overflow: hidden;
+		}
+	}
+}
+
+@utility container-page {
+	margin-inline: auto;
+	width: min(90rem, 100% - 2 * var(--gutter));
+}
+
+@utility container-bleed {
+	@media (width >= 48rem) {
+		margin-inline: auto;
+		width: min(90rem, 100% - 2 * var(--gutter));
+	}
+}
+
+@utility h-display {
+	@apply text-[clamp(2.5rem,4.8vw,4.5rem)] leading-[1.02] font-semibold tracking-[-0.04em];
+}
+
+@utility h-title {
+	@apply text-title font-medium tracking-[-0.02em] md:text-title-lg;
+}
+
+@utility h-item {
+	@apply text-item font-medium tracking-[-0.01em];
+}
+
+@utility t-figure {
+	@apply text-[clamp(1.75rem,2.6vw,2.5rem)] leading-none font-semibold tracking-[-0.01em] tabular-nums;
+}
+
+@utility lead {
+	@apply max-w-xl leading-[1.55] text-muted;
+}
+
+@utility press {
+	@apply active:opacity-70;
+}
+
+@utility chip {
+	@apply press inline-flex h-11 shrink-0 items-center rounded-lg bg-surface px-5 whitespace-nowrap transition-colors hover:bg-ink hover:text-surface;
+}
+
+@utility link {
+	--stem: 0.085em;
+	@apply inline-flex items-center gap-2 font-medium text-green transition-colors hover:text-green-dark;
+}
+
+@utility prose {
+	& h2 {
+		@apply mt-10 h-item;
+	}
+
+	& :is(p, ul, ol) {
+		@apply mt-3.5 leading-[1.6];
+	}
+
+	& :is(ul, ol) {
+		@apply pl-5;
+	}
+
+	& ul {
+		@apply list-disc;
+	}
+
+	& ol {
+		@apply list-decimal;
+	}
+
+	& li + li {
+		@apply mt-2;
+	}
+
+	& li::marker {
+		@apply text-muted;
+	}
+
+	& strong {
+		@apply font-bold;
+	}
+
+	& a:not([class]) {
+		@apply text-green;
+	}
+}
+
+.dragging {
+	cursor: grabbing;
+	scroll-snap-type: none;
+	scroll-behavior: auto;
+}
+
+.grain {
+	position: fixed;
+	inset: 0;
+	z-index: 100;
+	pointer-events: none;
+	opacity: var(--grain);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.2 -0.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	background-size: 280px;
+}
+
+.theme-changing *,
+.theme-changing *::before,
+.theme-changing *::after {
+	transition: none !important;
+}
+
+::view-transition-old(root) {
+	animation: page-out 0.15s ease-in both;
+}
+
+::view-transition-new(root) {
+	animation: page-in 0.4s var(--ease-out) 0.05s both;
+}
+
+.page-changing {
+	& header {
+		view-transition-name: header;
+	}
+
+	& .sidebar {
+		view-transition-name: sidebar;
+	}
+
+	& .grain {
+		view-transition-name: grain;
+	}
+}
+
+::view-transition-group(header),
+::view-transition-group(sidebar),
+::view-transition-group(grain),
+::view-transition-new(header),
+::view-transition-new(sidebar),
+::view-transition-new(grain) {
+	animation: none;
+}
+
+::view-transition-old(header),
+::view-transition-old(sidebar),
+::view-transition-old(grain) {
+	display: none;
+}
+
+@keyframes page-out {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes page-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after,
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		transition: none !important;
+		animation: none !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+@supports (corner-shape: squircle) {
+	:root {
+		--radius-lg: 1.125rem;
+		--radius-xl: 2rem;
+	}
+
+	*:not(.dot),
+	*:not(.dot)::before,
+	*:not(.dot)::after {
+		corner-shape: superellipse(1.5);
+	}
+}
