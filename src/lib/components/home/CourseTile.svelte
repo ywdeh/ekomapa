@@ -9,11 +9,11 @@
 <a
 	href={course.href}
 	draggable="false"
-	class="press flex h-18 w-62 items-center gap-3 rounded-xl bg-raised p-2 pr-4 transition-opacity hover:opacity-70 md:w-68"
+	class="press flex h-18 w-62 items-center gap-3 rounded-xl bg-raised p-2 pr-4 hover:opacity-70 md:w-68"
 >
 	<div class="size-14 shrink-0 overflow-hidden rounded-lg bg-line">
 		{#if image}
-			<enhanced:img src={image} alt="" sizes="56px" class="size-full object-cover" />
+			<enhanced:img src={image} alt="" sizes="56px" decoding="sync" class="size-full object-cover" />
 		{/if}
 	</div>
 	<h3 class="line-clamp-2 font-medium">{course.title}</h3>

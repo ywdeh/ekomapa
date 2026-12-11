@@ -23,7 +23,7 @@
 		<li class={placement[i]} style:--tint={feature.color}>
 			<a
 				href={feature.href}
-				class="tile press group relative flex h-full flex-col justify-between rounded-xl bg-surface p-5 transition-colors md:p-6"
+				class="tile press group relative flex h-full flex-col justify-between rounded-xl bg-surface p-5 md:p-6"
 			>
 				<span class="tinted font-light text-muted transition-colors {large ? 'text-5xl md:text-7xl' : 'text-3xl md:text-4xl'}">
 					<Icon class="size-[1em]" aria-hidden="true" />
@@ -33,8 +33,8 @@
 					aria-hidden="true"
 				/>
 				<span>
-					<span class="block {large ? 'h-title' : 'h-item'}">{feature.title}</span>
-					<span class="mt-1 block max-w-[30ch] text-muted">{feature.text}</span>
+					<span class="tinted block transition-colors {large ? 'h-title' : 'h-item'}">{feature.title}</span>
+					<span class="tinted mt-1 block max-w-[30ch] text-muted transition-colors">{feature.text}</span>
 				</span>
 			</a>
 		</li>
@@ -47,6 +47,6 @@
 	}
 
 	.tile:is(:hover, :focus-visible) :global(.tinted) {
-		color: color-mix(in srgb, var(--tint) 75%, var(--color-ink));
+		color: color-mix(in srgb, var(--tint) 55%, var(--color-ink));
 	}
 </style>

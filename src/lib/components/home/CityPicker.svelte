@@ -3,6 +3,7 @@
 	import { flushSync, untrack } from 'svelte';
 	import Button from '#lib/components/ui/Button.svelte';
 	import { cityMatches, majorCities, otherCities, type City } from '#lib/data/cities.js';
+	import { unfold } from '#lib/utils/motion.js';
 
 	let { selected = $bindable(null) }: { selected?: City | null } = $props();
 
@@ -124,6 +125,7 @@
 		<div
 			class="sheet absolute inset-x-0 z-20 flex rounded-xl bg-surface shadow-float"
 			class:upward
+			transition:unfold
 			onmousedown={(e) => e.preventDefault()}
 			role="presentation"
 		>
@@ -169,28 +171,17 @@
 		top: 0;
 		flex-direction: column;
 		padding-top: 3.5rem;
-		transform-origin: top;
-		animation: unfold 0.2s var(--ease-out);
 	}
 
 	.sheet.upward {
-		--from: 6px;
 		top: auto;
 		bottom: 0;
 		flex-direction: column-reverse;
 		padding-top: 0;
 		padding-bottom: 3.5rem;
-		transform-origin: bottom;
 	}
 
 	.list::-webkit-scrollbar-track {
 		margin-block: 1.5rem;
-	}
-
-	@keyframes unfold {
-		from {
-			opacity: 0;
-			transform: translateY(var(--from, -6px));
-		}
 	}
 </style>

@@ -56,7 +56,7 @@
 	{#snippet controls()}
 		<div class="flex justify-center md:justify-start">
 			<div class="max-w-full rounded-xl bg-raised p-1.5">
-				<TopicChips bind:value={topic} name="hero-topic" label="Направления курсов" accent class="gap-1.5 rounded-lg">
+				<TopicChips bind:value={topic} name="hero-topic" label="Направления курсов" class="gap-1.5 rounded-lg">
 					<span class="flex h-11 shrink-0 items-center gap-2 px-3 font-medium whitespace-nowrap">
 						<GraduationCap class="size-5 text-blue" />Академия
 					</span>

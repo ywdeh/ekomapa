@@ -36,7 +36,7 @@
 	}[side]);
 	const arrow = $derived({ start: '-rotate-90 md:rotate-180', end: 'rotate-90 md:rotate-0' }[side]);
 	const tones = $derived({
-		light: { text: 'text-ink', badge: 'bg-ink text-surface' },
+		light: { text: 'text-ink', badge: 'bg-action text-on-action' },
 		dark: { text: 'text-white', badge: 'bg-white text-black' }
 	}[tone]);
 </script>
@@ -63,7 +63,7 @@
 				{name}
 			</span>
 			<span
-				class="grid size-10 shrink-0 place-items-center rounded-lg transition-opacity group-hover:opacity-70 md:size-12 {tones.badge}"
+				class="grid size-10 shrink-0 place-items-center rounded-lg transition-[scale] duration-500 ease-bounce group-hover:scale-110 group-active:scale-95 md:size-12 {tones.badge}"
 			>
 				<ArrowRight class="size-5 {arrow}" />
 			</span>
@@ -90,10 +90,11 @@
 
 	.reveal {
 		transition: opacity 0.2s var(--ease-out) 0.2s;
+		will-change: opacity;
 	}
 
 	.panel:not(.open) .reveal {
-		opacity: 0;
+		opacity: 0.001;
 		pointer-events: none;
 		transition-delay: 0s;
 	}

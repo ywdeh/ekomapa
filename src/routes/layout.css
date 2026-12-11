@@ -55,8 +55,8 @@
 	--color-ink: var(--color-black);
 	--color-muted: #5c6167;
 
-	--color-action: var(--color-ink);
-	--color-action-hover: #35393e;
+	--color-action: var(--color-green-fill);
+	--color-action-hover: var(--color-green-fill-hover);
 	--color-on-action: var(--color-white);
 
 	--color-green: #3f684b;
@@ -65,6 +65,8 @@
 	--color-green-fill-hover: #31533b;
 	--color-blue: #3a6db8;
 	--color-blue-dark: #2f5a9a;
+	--color-blue-fill: #3a6db8;
+	--color-blue-fill-hover: #2f5a9a;
 
 	--radius-lg: 0.5rem;
 	--radius-xl: 0.75rem;
@@ -74,6 +76,8 @@
 	--shadow-float: 0 2px 8px -2px rgb(22 25 29 / 0.08), 0 28px 56px -20px rgb(22 25 29 / 0.26);
 
 	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--ease-spring: linear(0, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.991 45.7%, 1.015 55%, 1.017 63.9%, 1.005 82%, 1);
+	--ease-bounce: linear(0, 0.035 2.1%, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.077 20.5%, 1.149 24.3%, 1.163 27%, 1.129 32.8%, 1.017 43.1%, 0.977 51%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1);
 	--default-transition-duration: 200ms;
 	--default-transition-timing-function: var(--ease-out);
 }
@@ -109,12 +113,17 @@
 	--color-green-fill-hover: #538861;
 	--color-blue: #92bbf5;
 	--color-blue-dark: #abcbf8;
-
-	--color-action: var(--color-green-fill);
-	--color-action-hover: var(--color-green-fill-hover);
-	--color-on-action: var(--color-white);
+	--color-blue-fill: #3a6db8;
+	--color-blue-fill-hover: #4a7fc9;
 
 	--shadow-float: 0 2px 8px -2px rgb(0 0 0 / 0.4), 0 28px 56px -20px rgb(0 0 0 / 0.7);
+}
+
+:root[data-accent='blue'] {
+	--color-action: var(--color-blue-fill);
+	--color-action-hover: var(--color-blue-fill-hover);
+	--color-green: var(--color-blue);
+	--color-green-dark: var(--color-blue-dark);
 }
 
 @layer base {
@@ -271,12 +280,8 @@
 	@apply max-w-xl leading-[1.55] text-muted;
 }
 
-@utility press {
-	@apply active:opacity-70;
-}
-
 @utility chip {
-	@apply press inline-flex h-11 shrink-0 items-center rounded-lg bg-surface px-5 whitespace-nowrap transition-colors hover:bg-ink hover:text-surface;
+	@apply inline-flex h-11 shrink-0 items-center rounded-lg bg-surface px-5 whitespace-nowrap hover:bg-action hover:text-on-action;
 }
 
 @utility link {
@@ -320,6 +325,21 @@
 	& a:not([class]) {
 		@apply text-green;
 	}
+}
+
+.press,
+.chip {
+	transition:
+		color 0.2s var(--ease-out),
+		background-color 0.2s var(--ease-out),
+		opacity 0.2s var(--ease-out),
+		scale 0.5s var(--ease-bounce);
+}
+
+.press:active,
+.chip:active {
+	scale: 0.97;
+	transition-duration: 0.1s;
 }
 
 .dragging:active {

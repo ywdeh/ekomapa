@@ -25,7 +25,7 @@
 <svelte:window onkeydown={(e) => e.key === 'Escape' && (open = false)} />
 
 <aside
-	class="sidebar fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col overflow-y-auto bg-paper px-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] pb-[calc(env(safe-area-inset-bottom)+0.75rem)] transition-[translate,visibility] lg:w-64"
+	class="sidebar fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col overflow-y-auto bg-paper px-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] pb-[calc(env(safe-area-inset-bottom)+0.75rem)] transition-[translate,visibility] duration-500 ease-spring lg:w-64"
 	class:open
 	aria-label="Разделы"
 >
@@ -41,7 +41,7 @@
 			{@const Icon = section.icon}
 			<a
 				href={section.href}
-				class="press flex h-11 items-center gap-3 rounded-lg px-3 text-muted transition-colors hover:bg-surface/60 hover:text-ink aria-[current=page]:bg-surface aria-[current=page]:text-ink"
+				class="press flex h-11 items-center gap-3 rounded-lg px-3 text-muted hover:bg-surface/60 hover:text-ink aria-[current=page]:bg-surface aria-[current=page]:text-ink"
 				aria-current={current(section.href) ? 'page' : undefined}
 				onclick={() => flushSync(() => (open = false))}
 			>
@@ -78,7 +78,9 @@
 		}
 
 		.sidebar.open {
-			box-shadow: var(--shadow-float);
+			box-shadow:
+				-1rem 0 var(--color-paper),
+				var(--shadow-float);
 		}
 	}
 </style>

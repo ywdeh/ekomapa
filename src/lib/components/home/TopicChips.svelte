@@ -7,7 +7,6 @@
 		value: TopicFilter;
 		name: string;
 		label: string;
-		accent?: boolean;
 		class?: string;
 		children?: Snippet;
 	};
@@ -16,7 +15,6 @@
 		value = $bindable(),
 		name,
 		label,
-		accent = false,
 		class: className = '',
 		children
 	}: Props = $props();
@@ -30,7 +28,7 @@
 >
 	{@render children?.()}
 	{#each topics as topic}
-		<label class="chip relative" class:accent>
+		<label class="chip relative">
 			<input type="radio" {name} value={topic} bind:group={value} class="sr-only" />
 			{topic}
 		</label>
@@ -39,15 +37,7 @@
 
 <style>
 	.chip:has(:checked) {
-		background: var(--color-ink);
-		color: var(--color-surface);
-	}
-
-	.accent:has(:checked) {
-		background: var(--color-blue);
-	}
-
-	.accent:has(:checked):hover {
-		background: var(--color-blue-dark);
+		background: var(--color-action);
+		color: var(--color-on-action);
 	}
 </style>

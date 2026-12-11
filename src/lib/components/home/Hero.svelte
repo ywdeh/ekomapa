@@ -6,6 +6,13 @@
 	let { topic = $bindable() }: { topic: TopicFilter } = $props();
 
 	let active = $state<'eco' | 'academy'>('eco');
+
+	$effect(() => {
+		const root = document.documentElement;
+		if (active === 'academy') root.dataset.accent = 'blue';
+		else delete root.dataset.accent;
+		return () => delete root.dataset.accent;
+	});
 </script>
 
 <section class="hero container-page flex flex-col">

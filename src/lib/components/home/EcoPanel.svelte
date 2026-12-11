@@ -71,7 +71,7 @@
 					class="@min-[60rem]:col-start-2 @min-[60rem]:row-span-2 @min-[60rem]:row-start-1 @min-[60rem]:self-end @min-[60rem]:text-right @min-[60rem]:[&_a]:ml-auto"
 				/>
 				<div class="grid gap-2 sm:flex sm:flex-wrap">
-					<Button href="/map" variant="accent" size="sm"><Trash2 size={17} />Отметить мусор</Button>
+					<Button href="/map" size="sm"><Trash2 size={17} />Отметить мусор</Button>
 					<Button href="/map" variant="light" size="sm"><BagSparkles size={18} />Сообщить об уборке</Button>
 				</div>
 			</div>

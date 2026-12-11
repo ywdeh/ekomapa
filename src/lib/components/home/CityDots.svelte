@@ -117,8 +117,8 @@
 		animation: appear 0.4s var(--ease-out) var(--delay) backwards;
 		transition:
 			opacity 0.2s var(--ease-out),
-			width 0.25s var(--ease-out),
-			height 0.25s var(--ease-out);
+			width 0.5s var(--ease-bounce),
+			height 0.5s var(--ease-bounce);
 	}
 
 	.capital .dot {

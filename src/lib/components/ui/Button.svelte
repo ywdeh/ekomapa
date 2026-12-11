@@ -2,7 +2,7 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 
-	type Variant = 'primary' | 'accent' | 'secondary' | 'quiet' | 'light' | 'ghost' | 'plain';
+	type Variant = 'primary' | 'secondary' | 'quiet' | 'light' | 'ghost' | 'plain';
 	type Size = 'md' | 'sm' | 'icon';
 
 	type Props = {
@@ -24,10 +24,9 @@
 
 	const variants: Record<Variant, string> = {
 		primary: 'bg-action text-on-action hover:bg-action-hover',
-		accent: 'bg-green-fill text-white hover:bg-green-fill-hover',
-		secondary: 'bg-surface text-ink hover:bg-ink hover:text-surface',
-		quiet: 'bg-raised text-ink hover:bg-ink hover:text-surface',
-		light: 'bg-white text-black hover:bg-black hover:text-white',
+		secondary: 'bg-surface text-ink hover:bg-action hover:text-on-action',
+		quiet: 'bg-raised text-ink hover:bg-action hover:text-on-action',
+		light: 'bg-white text-black hover:bg-action hover:text-on-action',
 		ghost: 'text-ink hover:bg-surface',
 		plain: 'text-ink hover:text-green'
 	};
@@ -39,7 +38,7 @@
 	};
 
 	const classes = $derived(
-		`press inline-flex items-center justify-center whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-40 ${sizes[size]} ${variants[variant]} ${className}`
+		`press inline-flex items-center justify-center whitespace-nowrap disabled:pointer-events-none disabled:opacity-40 ${sizes[size]} ${variants[variant]} ${className}`
 	);
 </script>
 
