@@ -4,6 +4,7 @@
 	import cyrillic from '#lib/assets/fonts/geologica-cyrillic.woff2?url';
 	import latin from '#lib/assets/fonts/geologica-latin.woff2?url';
 	import { onNavigate } from '$app/navigation';
+	import { page } from '$app/state';
 	import Footer from '#lib/components/layout/Footer.svelte';
 	import MobileHeader from '#lib/components/layout/MobileHeader.svelte';
 	import Sidebar from '#lib/components/layout/Sidebar.svelte';
@@ -13,6 +14,9 @@
 
 	let { children }: LayoutProps = $props();
 	let menuOpen = $state(false);
+
+	const description =
+		'Карта пунктов приёма вторсырья и проблемных зон, а также полезные ресурсы для жителей Сербии';
 
 	onNavigate(pageTransition);
 	$effect(wobbleIcons);
@@ -25,6 +29,16 @@
 	<title>ekomapa (test)</title>
 	<meta name="apple-mobile-web-app-capable" content="yes" />
 	<meta name="apple-mobile-web-app-title" content="ekomapa (test)" />
+	<meta name="description" content={description} />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="ekomapa" />
+	<meta property="og:locale" content="ru_RU" />
+	<meta property="og:title" content="ekomapa" />
+	<meta property="og:description" content={description} />
+	<meta property="og:url" content={page.url.origin + page.url.pathname} />
+	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:title" content="ekomapa" />
+	<meta name="twitter:description" content={description} />
 </svelte:head>
 
 <Sidebar bind:open={menuOpen} />
