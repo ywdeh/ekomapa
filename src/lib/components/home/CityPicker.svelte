@@ -90,7 +90,7 @@
 	<input type="hidden" name="city" value={selected?.slug ?? ''} disabled={!selected} />
 	<label for="city" class="sr-only">Город или община</label>
 
-	<div class="relative z-30 flex h-14 items-center rounded-lg bg-surface pr-1.5 pl-6">
+	<div class="ring-within relative z-30 flex h-14 items-center rounded-lg bg-surface pr-1.5 pl-6">
 		<Search size={20} class="shrink-0 text-muted" />
 		<input
 			bind:this={input}

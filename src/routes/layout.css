@@ -236,9 +236,11 @@
 	}
 
 	:focus-visible,
-	label:has(> input:focus-visible) {
+	label:has(> input:focus-visible),
+	.ring-within:has(> input:focus-visible) {
 		outline: 2px solid var(--color-green);
-		outline-offset: 3px;
+		outline-offset: 2px;
+		box-shadow: 0 0 0 2px var(--color-paper);
 	}
 
 	:root:has(.sidebar.open) {

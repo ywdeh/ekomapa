@@ -44,7 +44,7 @@
 	</div>
 
 	<div class="container-bleed mt-6 flex items-center justify-between gap-6 md:mt-8">
-		<TopicChips bind:value={topic} name="topic" label="Направления" class="min-w-0 gap-2 px-(--gutter) md:px-0" />
+		<TopicChips bind:value={topic} name="topic" label="Направления" class="-my-1.5 min-w-0 gap-2 px-(--gutter) py-1.5 md:-ml-1.5 md:px-1.5" />
 		<div class="hidden shrink-0 items-center gap-2 md:flex">
 			<a href={ALL_COURSES} class="link mr-3">Все курсы</a>
 			<Button variant="secondary" size="icon" aria-label="Назад" disabled={atStart} onclick={() => step(-1)}>
@@ -60,7 +60,7 @@
 		bind:this={row}
 		onscroll={measure}
 		use:dragScroll
-		class="container-bleed mt-4 flex cursor-grab snap-x snap-mandatory scroll-px-(--gutter) gap-2 overflow-x-auto px-(--gutter) select-none [scrollbar-width:none] md:mt-5 md:scroll-px-0 md:gap-3 md:px-0"
+		class="row mt-2.5 -mb-1.5 flex cursor-grab snap-x snap-mandatory scroll-px-(--gutter) gap-2 overflow-x-auto px-(--gutter) py-1.5 select-none [scrollbar-width:none] md:mt-3.5 md:gap-3"
 	>
 		{#each courses as course (course.href)}
 			<li
@@ -76,3 +76,14 @@
 		<a href={ALL_COURSES} class="link">Все курсы</a>
 	</div>
 </section>
+
+<style>
+	@media (width >= 48rem) {
+		.row {
+			margin-inline: auto;
+			width: calc(min(90rem, 100% - 2 * var(--gutter)) + 0.75rem);
+			padding-inline: 0.375rem;
+			scroll-padding-inline: 0.375rem;
+		}
+	}
+</style>

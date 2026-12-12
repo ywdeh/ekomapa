@@ -39,7 +39,7 @@
 	{#snippet content()}
 		<div class="flex h-full flex-col justify-end">
 			<div
-				class="cursor-grab overflow-x-auto select-none [scrollbar-width:none]"
+				class="-my-1.5 cursor-grab overflow-x-auto py-1.5 select-none [scrollbar-width:none]"
 				use:dragScroll
 				use:drift={open}
 			>
@@ -55,8 +55,8 @@
 
 	{#snippet controls()}
 		<div class="flex justify-center md:justify-start">
-			<div class="max-w-full rounded-xl bg-raised p-1.5">
-				<TopicChips bind:value={topic} name="hero-topic" label="Направления курсов" class="gap-1.5 rounded-lg">
+			<div class="max-w-full rounded-xl bg-raised">
+				<TopicChips bind:value={topic} name="hero-topic" label="Направления курсов" class="gap-1.5 rounded-xl p-1.5">
 					<span class="flex h-11 shrink-0 items-center gap-2 px-3 font-medium whitespace-nowrap">
 						<GraduationCap class="size-5 text-blue" />Академия
 					</span>

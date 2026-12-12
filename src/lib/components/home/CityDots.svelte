@@ -108,6 +108,11 @@
 		outline: none;
 	}
 
+	.city:focus-visible .dot {
+		outline: 2px solid var(--color-white);
+		outline-offset: 3px;
+	}
+
 	.dot {
 		--size: 0.4375rem;
 		width: var(--size);

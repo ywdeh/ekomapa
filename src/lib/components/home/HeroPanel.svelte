@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ArrowRight } from '@lucide/svelte';
-	import type { Snippet } from 'svelte';
+	import { tick, type Snippet } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { still } from '#lib/utils/motion.js';
 
@@ -39,24 +39,36 @@
 		light: { text: 'text-ink', badge: 'bg-action text-on-action' },
 		dark: { text: 'text-white', badge: 'bg-white text-black' }
 	}[tone]);
+
+	let controlsEl = $state<HTMLElement>();
+
+	async function activate(event: MouseEvent) {
+		onopen();
+		if (event.detail !== 0) return;
+		await tick();
+		const target =
+			controlsEl?.querySelector<HTMLElement>('input[type="radio"]:checked') ??
+			controlsEl?.querySelector<HTMLElement>('input, a[href], button');
+		target?.focus();
+	}
 </script>
 
 <div class="panel {tones.text}" class:open style:flex-grow={open ? 6 : 1}>
+	<div bind:this={controlsEl} class="reveal absolute inset-x-4 top-4 z-10 md:inset-x-6 md:top-6" inert={!open}>
+		{@render controls()}
+	</div>
+
 	<div class="absolute inset-0 overflow-hidden {corners} {className}">
 		{@render backdrop?.()}
 		{#if picture}<div class="pinned">{@render picture()}</div>{/if}
 		<div class="pinned reveal" inert={!open}>{@render content()}</div>
 	</div>
 
-	<div class="reveal absolute inset-x-4 top-4 z-10 md:inset-x-6 md:top-6" inert={!open}>
-		{@render controls()}
-	</div>
-
 	{#if !open}
 		<button
 			class="group absolute inset-0 z-10 flex items-center justify-center gap-6 px-6 md:flex-col md:px-0 {corners}"
 			aria-label="Открыть: {name}"
-			onclick={onopen}
+			onclick={activate}
 			in:fade={{ duration: still() ? 0 : 300, delay: still() ? 0 : 200 }}
 		>
 			<span class="h-title leading-none whitespace-nowrap md:rotate-180 md:[writing-mode:vertical-rl]">
